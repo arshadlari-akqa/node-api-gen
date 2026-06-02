@@ -3,6 +3,7 @@ const app = express();
 
 const healthRouter = require("./routes/health");
 const usersRouter = require("./routes/users");
+const statusRouter = require("./routes/status");
 const notFound = require("./middleware/notFound");
 const errorHandler = require("./middleware/errorHandler");
 
@@ -21,6 +22,7 @@ app.get("/", (req, res) => {
     version: "1.0.0",
     endpoints: {
       health: "GET /api/health",
+      status: "GET /api/status",
       users: {
         list: "GET /api/users",
         get: "GET /api/users/:id",
@@ -33,6 +35,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/health", healthRouter);
+app.use("/api/status", statusRouter);
 app.use("/api/users", usersRouter);
 
 app.use(notFound);
