@@ -1,0 +1,47 @@
+---
+description: After Jira-driven API implementation, push to a ticket-named branch and open a PR to main
+alwaysApply: true
+---
+
+# Jira API — Branch & Pull Request
+
+When API implementation for a Jira ticket is **complete**, do **not** push directly to `main`. Use this workflow instead.
+
+## Branch naming
+
+Format: `{ISSUE_KEY}-{kebab-case-summary}`
+
+- Use the Jira issue key exactly (e.g. `KAN-1`)
+- Convert the ticket summary to lowercase kebab-case
+- Keep it short (3–6 words); drop filler words like "build", "create", "implement" when possible
+- Use only letters, numbers, and hyphens
+
+| Ticket | Summary | Branch |
+|--------|---------|--------|
+| KAN-1 | Build a Contact Us REST API | `KAN-1-contact-us-rest-api` |
+| KAN-12 | Add user profile endpoint | `KAN-12-user-profile-endpoint` |
+
+## Git workflow (after implementation)
+
+1. Confirm changes are ready (`git status`, `git diff`)
+2. Create and switch to the branch from latest `main`:
+   ```bash
+   git checkout main
+   git pull origin main
+   git checkout -b KAN-1-contact-us-rest-api
+   ```
+3. Stage and commit only files for this ticket
+4. Push the branch:
+   ```bash
+   git push -u origin HEAD
+   ```
+5. Open a PR against `main` with `gh pr create`:
+   - **Title**: `{ISSUE_KEY}: {ticket summary}` (e.g. `KAN-1: Build a Contact Us REST API`)
+   - **Body**: summary of endpoints, methods, how to test, link to Jira ticket
+6. Return the PR URL to the user
+
+## Rules
+
+- Never force-push to `main`
+- One ticket = one branch = one PR
+- Do not start the next Jira ticket in the same branch

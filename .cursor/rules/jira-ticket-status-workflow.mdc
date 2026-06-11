@@ -1,0 +1,92 @@
+---
+description: Move Jira tickets to In Progress when implementation starts and In Review when PR is raised
+alwaysApply: true
+---
+
+# Jira API — Ticket Status Workflow
+
+When implementing APIs from Jira tickets (e.g. `jira-todo-to-api`), keep ticket status in sync with development.
+
+Use Atlassian MCP (`plugin-atlassian-atlassian`). Read tool schemas before calling. Resolve `cloudId` via `getAccessibleAtlassianResources` if unknown.
+
+## 1. Implementation started → In Progress
+
+**When:** After reading the ticket and confirming scope, **before** writing code.
+
+1. `getTransitionsForJiraIssue` for the issue key
+2. Find transition where `to.name` is `In Progress` (or name contains "In Progress")
+3. `transitionJiraIssue` with that transition `id`
+4. Optionally `addCommentToJiraIssue` noting work has started
+
+## 2. Implementation done + PR raised → In Review
+
+**When:** After the branch is pushed and the PR against `main` is created — not before the PR exists.
+
+**Order matters:** add the implementation comment **first**, then move the ticket to In Review.
+
+1. `addCommentToJiraIssue` with full implementation details (see template below)
+2. `getTransitionsForJiraIssue` for the same issue key
+3. Find transition where `to.name` is `In Review` (or name contains "In Review")
+4. `transitionJiraIssue` with that transition `id`
+
+## Implementation comment (required before In Review)
+
+The comment must document how to use the API so reviewers can test without reading the code.
+
+Include:
+- Stack and base URL (e.g. `http://localhost:3000`)
+- Every endpoint with HTTP method and path
+- Request body fields (for POST/PUT) and which are required
+- Example success response shape
+- `curl` examples for each endpoint (happy path)
+- Branch name and PR URL
+
+```markdown
+API implemented — ready for review.
+
+**Stack:** Node.js + Express
+**Base URL:** `http://localhost:3000`
+**Branch:** `{branch-name}`
+**PR:** {pr-url}
+
+## Endpoints
+
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/api/contact` | Submit a contact form |
+| GET | `/api/contact` | List all submissions |
+
+## POST /api/contact
+
+**Required fields:** `firstName`, `lastName`, `email`, `phone`, `subject`, `message`
+
+```bash
+curl -X POST http://localhost:3000/api/contact \
+  -H "Content-Type: application/json" \
+  -d '{"firstName":"John","lastName":"Doe","email":"john@example.com","phone":"9876543210","subject":"Inquiry","message":"Hello!"}'
+```
+
+**Response (201):**
+```json
+{ "success": true, "message": "Contact form submitted successfully.", "data": { ... } }
+```
+
+## GET /api/contact
+
+```bash
+curl http://localhost:3000/api/contact
+```
+
+**Response (200):**
+```json
+{ "success": true, "count": 1, "data": [ ... ] }
+```
+```
+
+## Rules
+
+- Always add the implementation comment **before** transitioning to In Review
+- The comment must list every endpoint, HTTP method, required fields, and curl examples
+- Never guess transition IDs — always fetch them per issue
+- Do not move to In Review if code was only committed locally or pushed straight to `main`
+- One ticket per run; update only the ticket being implemented
