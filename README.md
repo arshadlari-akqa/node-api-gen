@@ -19,11 +19,9 @@ Set `PORT` env var to override.
 |--------|-----|-------------|
 | GET | `/` | API info & available routes |
 | GET | `/api/health` | Health check |
-| GET | `/api/users` | List all users |
-| GET | `/api/users/:id` | Get user by ID |
-| POST | `/api/users` | Create a user (`{ name, email, role? }`) |
-| PUT | `/api/users/:id` | Update a user |
-| DELETE | `/api/users/:id` | Delete a user |
+| GET | `/api/status` | Server status |
+| GET | `/api/contact` | List contact submissions |
+| POST | `/api/contact` | Submit contact form |
 
 All responses follow the shape:
 

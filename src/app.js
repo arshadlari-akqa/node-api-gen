@@ -2,7 +2,6 @@ const express = require("express");
 const app = express();
 
 const healthRouter = require("./routes/health");
-const usersRouter = require("./routes/users");
 const statusRouter = require("./routes/status");
 const contactRouter = require("./routes/contact");
 const notFound = require("./middleware/notFound");
@@ -28,20 +27,12 @@ app.get("/", (req, res) => {
         list: "GET /api/contact",
         submit: "POST /api/contact",
       },
-      users: {
-        list: "GET /api/users",
-        get: "GET /api/users/:id",
-        create: "POST /api/users",
-        update: "PUT /api/users/:id",
-        delete: "DELETE /api/users/:id",
-      },
     },
   });
 });
 
 app.use("/api/health", healthRouter);
 app.use("/api/status", statusRouter);
-app.use("/api/users", usersRouter);
 app.use("/api/contact", contactRouter);
 
 app.use(notFound);
