@@ -4,6 +4,7 @@ const app = express();
 const healthRouter = require("./routes/health");
 const statusRouter = require("./routes/status");
 const contactRouter = require("./routes/contact");
+const usersRouter = require("./routes/users");
 const notFound = require("./middleware/notFound");
 const errorHandler = require("./middleware/errorHandler");
 
@@ -27,6 +28,13 @@ app.get("/", (req, res) => {
         list: "GET /api/contact",
         submit: "POST /api/contact",
       },
+      users: {
+        list: "GET /api/users",
+        create: "POST /api/users",
+        get: "GET /api/users/:id",
+        update: "PUT /api/users/:id",
+        delete: "DELETE /api/users/:id",
+      },
     },
   });
 });
@@ -34,6 +42,7 @@ app.get("/", (req, res) => {
 app.use("/api/health", healthRouter);
 app.use("/api/status", statusRouter);
 app.use("/api/contact", contactRouter);
+app.use("/api/users", usersRouter);
 
 app.use(notFound);
 app.use(errorHandler);
