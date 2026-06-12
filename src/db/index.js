@@ -26,4 +26,13 @@ function mapContactRow(row) {
   };
 }
 
-module.exports = { pool, initSchema, mapContactRow };
+function mapUserRow(row) {
+  return {
+    id: row.id,
+    name: row.name,
+    email: row.email,
+    role: row.role,
+  };
+}
+
+module.exports = { pool, initSchema, mapContactRow, mapUserRow };
