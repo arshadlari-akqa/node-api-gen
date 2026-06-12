@@ -20,7 +20,7 @@ Use Atlassian MCP (`plugin-atlassian-atlassian`). Read tool schemas before calli
 
 ## 2. Implementation done + PR raised → In Review
 
-**When:** After the branch is pushed and the PR against `main` is created — not before the PR exists.
+**When:** Automatically, immediately after the branch is pushed and the PR against `main` is created — not before the PR exists. Do not skip or defer this step; do not wait for the user to ask.
 
 **Order matters:** add the implementation comment **first**, then move the ticket to In Review.
 

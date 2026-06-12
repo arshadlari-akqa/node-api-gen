@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Jira API — Branch & Pull Request
 
-When API implementation for a Jira ticket is **complete**, do **not** push directly to `main`. Use this workflow instead.
+When API implementation for a Jira ticket is **complete**, **automatically** run this workflow — do not wait for the user to ask. Do **not** push directly to `main`.
 
 ## Branch naming
 
@@ -38,9 +38,12 @@ Format: `{ISSUE_KEY}-{kebab-case-summary}`
 5. Open a PR against `main` with `gh pr create`:
    - **Title**: `{ISSUE_KEY}: {ticket summary}` (e.g. `KAN-1: Build a Contact Us REST API`)
    - **Body**: summary of endpoints, methods, how to test, link to Jira ticket
-6. Return the PR URL to the user
+6. Update Jira (see `jira-ticket-status-workflow.mdc`): add implementation comment, then move ticket to **In Review**
+7. Return the PR URL to the user
 
 ## Rules
+
+- **Always run steps 1–7** at the end of every `jira-todo-to-api` implementation — no confirmation needed
 
 - Never force-push to `main`
 - One ticket = one branch = one PR
